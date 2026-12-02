@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1c">
+  <meta name="description" content="Dodge explosions, lasers, and arrows in a 3D arcade arena.">
+  <title>Tile Trap 3D</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <h1>Tile <em>Trap</em> <span>3D</span></h1>
+      <div class="scores" aria-label="Scores">
+        <div class="score">Cleared <strong id="score">0/20</strong></div>
+        <div class="score">Best <strong id="best">0/20</strong></div>
+      </div>
+    </header>
+    <section class="arena" aria-label="Tile Trap game">
+      <div class="stage">
+        <canvas id="game" role="img" aria-label="A 20-row course with three tiles in each row. Move left or right with the arrow keys."></canvas>
+        <div class="inventory" aria-label="Your items">
+          <div class="chip coin-count"><span class="coin-dot" aria-hidden="true"></span> Coins <strong id="coins">0</strong></div>
+          <div class="chip">Lives <strong id="lives">0</strong></div>
+          <div class="chip" id="shield-status" hidden>Shield <strong id="shield-hits">5</strong> <span id="shield-hit-unit">hits</span></div>
+        </div>
+        <div class="fps" aria-hidden="true" id="fps" hidden></div>
+        <div id="status" class="status" hidden>
+          <strong id="status-text"></strong>
+          <div id="meter" class="meter" hidden aria-hidden="true"><span id="countdown"></span></div>
+        </div>
+        <p id="announcement" class="sr-only" role="status"></p>
+        <div id="overlay" class="overlay" data-screen="home">
+          <div id="home-panel" class="panel">
+            <h2>TILE TRAP <span>3D</span></h2>
+            <p id="home-text" class="intro">Clear 20 rows to cross the finish line.<br>Earn 10 coins for every row you clear.</p>
+            <div class="actions">
+              <button id="start" type="button" disabled>Play</button>
+              <button id="open-shop" type="button" class="secondary" disabled>Shop</button>
+            </div>
+          </div>
+          <section id="shop-panel" class="shop-panel" aria-labelledby="shop-title" hidden>
+            <header class="shop-header">
+              <div>
+                <h2 id="shop-title">Shop</h2>
+                <p class="shop-balance"><span class="coin-dot" aria-hidden="true"></span><strong id="shop-coins">0</strong> coins</p>
+              </div>
+              <button id="shop-back" type="button" class="secondary">Back</button>
+            </header>
+            <div class="shop-items">
+              <article class="shop-item">
+                <span class="item-icon life-icon" aria-hidden="true">♥</span>
+                <div><h3>Extra life</h3><p>Saves you from one hit.</p></div>
+                <button id="buy-life" type="button" aria-label="Buy an extra life for 100 coins">100 coins</button>
+              </article>
+              <article class="shop-item">
+                <span class="item-icon shield-icon" aria-hidden="true"></span>
+                <div><h3>Shield</h3><p>Blocks five hits.</p></div>
+                <button id="buy-shield" type="button" aria-label="Buy a shield for 150 coins">150 coins</button>
+              </article>
+            </div>
+            <p id="shop-message" class="shop-message" role="status"></p>
+            <p class="shop-help">Controller <kbd>←</kbd><kbd>→</kbd> pick · <kbd>A / ×</kbd> buy · <kbd>B / ○</kbd> back</p>
+          </section>
+          <div id="result-panel" class="panel" hidden>
+            <h2 id="overlay-title"></h2>
+            <p id="overlay-text" class="intro"></p>
+            <div class="actions">
+              <button id="replay" type="button">Play again</button>
+              <button id="go-home" type="button" class="secondary">Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="controls" aria-label="Controls">
+        <div class="control-group"><span class="control-label">Keyboard</span> <kbd>←</kbd><kbd>→</kbd> or <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div>
+        <div class="control-group"><span class="control-label">Controller</span> <kbd>D-pad</kbd> or <kbd>Stick</kbd> · <kbd>A / ×</kbd> play · <kbd>Y / △</kbd> shop</div>
+        <div class="control-group"><span class="control-label">Touch</span> Tap a tile in your row</div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
