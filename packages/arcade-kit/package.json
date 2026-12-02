@@ -1,0 +1,9 @@
+{
+  "name": "@tv-arcade/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": { "./input": "./src/input/index.ts" },
+  "peerDependencies": { "react": "^19.1.0" }
+}

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Keybound</title>
+  <style>
+    @font-face {
+      font-family: lilita;
+      src: url(lilita.ttf);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: #fffdf0;
+      background: linear-gradient(#4caeec, #98dcf3 45%, #fff1bf 80%);
+      font: 700 16px system-ui;
+      user-select: none;
+    }
+    body.underground {
+      background: linear-gradient(#170f2e, #5a235b 47%, #ff6331 78%);
+    }
+    .underground #quest svg,
+    .underground h1 {
+      display: none;
+    }
+    #cave-title {
+      display: none;
+      font-size: clamp(26px, 3.3vw, 46px);
+    }
+    .underground #cave-title {
+      display: block;
+      color: #ffa355;
+    }
+    #cave-title small {
+      color: #94fff7;
+      font-size: 0.54em;
+      display: block;
+      letter-spacing: 0.08em;
+    }
+    #win article {
+      max-width: min(450px, 92vw);
+    }
+    .underground #score {
+      min-width: 75px;
+      text-align: center;
+    }
+    @media (max-height: 480px) {
+      #cave-title small {
+        display: inline;
+      }
+    }
+    #tunnel-title,
+    .tunnels #quest svg,
+    .tunnels h1 {
+      display: none;
+    }
+    .tunnels #tunnel-title {
+      display: block;
+      font-size: clamp(26px, 3.3vw, 46px);
+    }
+    #tunnel-title small {
+      display: block;
+      letter-spacing: 0.08em;
+      color: #fffdf0;
+      font-size: 0.54em;
+    }
+    @media (max-height: 480px) {
+      #tunnel-title small {
+        display: inline;
+      }
+    }
+    @media (max-width: 415px) {
+      .tunnels #tunnel-title {
+        font-size: 22px;
+      }
+    }
+    canvas {
+      display: block;
+    }
+    header,
+    aside,
+    footer,
+    #touch {
+      position: absolute;
+      z-index: 1;
+    }
+    header {
+      top: 22px;
+      left: 26px;
+      pointer-events: none;
+    }
+    h1,
+    h2 {
+      font: 400 clamp(36px, 4.4vw, 62px)/1 lilita;
+      margin: 0;
+      paint-order: stroke;
+      -webkit-text-stroke: 7px #202b50;
+      text-shadow: 0 6px #202b50;
+      transform: rotate(-2deg);
+      letter-spacing: -0.02em;
+    }
+    h1 span,
+    h2 {
+      color: #ffdb65;
+    }
+    svg {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+    }
+    h1 svg {
+      width: 1.1em;
+      height: 1.1em;
+      transform: rotate(-20deg);
+      vertical-align: -0.14em;
+      filter: drop-shadow(0 4px #202b50);
+    }
+    .pill,
+    button {
+      background: #192647ed;
+      border: 2px solid #ffffff63;
+      box-shadow: 0 4px #17234455;
+      border-radius: 30px;
+      color: inherit;
+    }
+    #quest {
+      max-width: calc(100vw - 24px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      width: fit-content;
+      margin-top: 16px;
+    }
+    #hearts {
+      display: flex;
+      gap: 3px;
+      margin: 10px 4px;
+      filter: drop-shadow(0 3px #202b50);
+    }
+    #hearts svg {
+      width: 36px;
+      height: auto;
+      fill: #ff4561;
+      stroke: #202b50;
+      stroke-width: 3;
+      stroke-linejoin: round;
+    }
+    #hearts .shine {
+      stroke: #ffc9ba;
+      stroke-linecap: round;
+      fill: none;
+    }
+    #hearts .half {
+      fill: url(#half-heart);
+    }
+    #hearts .empty {
+      fill: #435478;
+    }
+    #hearts .empty .shine {
+      display: none;
+    }
+    @media (max-height: 480px), (max-width: 600px) {
+      #hearts svg {
+        width: 26px;
+      }
+      #hearts {
+        margin-top: 6px;
+      }
+    }
+    #score {
+      white-space: nowrap;
+      color: #ffd363;
+      font: 20px lilita;
+    }
+    aside {
+      display: flex;
+      gap: 9px;
+      right: 24px;
+      top: 24px;
+    }
+    button {
+      height: 46px;
+      min-width: 46px;
+      cursor: pointer;
+      font: 20px lilita;
+      touch-action: none;
+    }
+    button:hover {
+      background: #344972;
+    }
+    button:active {
+      transform: translateY(3px);
+    }
+    aside svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    footer {
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    kbd {
+      display: inline-block;
+      color: #1a2446;
+      background: ivory;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font: 17px lilita;
+      box-shadow: 0 3px #a5abc6;
+      margin-right: 5px;
+      text-align: center;
+      min-width: 28px;
+    }
+    #touch {
+      display: none;
+      bottom: 18px;
+      left: 5%;
+      width: 90%;
+      justify-content: space-between;
+    }
+    #touch button {
+      padding: 0 16px;
+      height: 55px;
+    }
+    #win {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: #111c465c;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    #win[hidden] {
+      display: none;
+    }
+    article {
+      padding: 36px;
+    }
+    #again {
+      background: #ffcf55;
+      color: #172345;
+      padding: 0 24px;
+    }
+    @media (pointer: coarse) {
+      #touch {
+        display: flex;
+      }
+      footer {
+        display: none;
+      }
+    }
+    @media (max-width: 600px), (max-height: 480px) {
+      header {
+        left: 10px;
+        top: 10px;
+      }
+      aside {
+        top: 10px;
+        right: 10px;
+        gap: 5px;
+      }
+      h1 {
+        font-size: 29px;
+      }
+      aside button {
+        height: 34px;
+        min-width: 34px;
+        padding: 2px;
+      }
+      aside svg {
+        width: 19px;
+      }
+      #quest {
+        margin-top: 9px;
+        font-size: 14px;
+        padding: 4px 10px;
+      }
+      footer {
+        gap: 11px;
+        padding: 8px;
+        font-size: 14px;
+        bottom: 8px;
+      }
+      kbd {
+        padding: 2px 4px;
+        min-width: 20px;
+      }
+    }
+  </style>
+  <svg style="position: absolute; width: 0; height: 0">
+    <defs>
+      <linearGradient id="half-heart">
+        <stop offset="50%" stop-color="#ff4561" />
+        <stop offset="50%" stop-color="#435478" />
+      </linearGradient>
+    </defs>
+    <symbol
+      id="key"
+      viewBox="0 0 48 48"
+      stroke="#202b50"
+      stroke-width="3"
+      stroke-linejoin="round"
+    >
+      <g transform="rotate(43 24 24)">
+        <path
+          fill="#ffcb38"
+          fill-rule="evenodd"
+          d="M19 24a12 12 0 1 1 10 0v6h6v6h-6v3h8v7H19Z M19 13a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"
+        />
+        <path
+          d="M16 10Q18 5 24 5M22 25V42"
+          stroke="#fff7aa"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+    </symbol>
+  </svg>
+  <header>
+    <h1>
+      <svg><use href="#key" /></svg><span>KEY</span>BOUND
+    </h1>
+    <h2 id="cave-title"><small>LEVEL 2 </small>LAVA CAVES</h2>
+    <h2 id="tunnel-title">
+      <small>LEVEL 3 </small><span id="room-name">STAR HALL</span>
+    </h2>
+    <div class="pill" id="quest">
+      <span id="mission">Collect keys to open the chest</span>
+      <svg><use href="#key" /></svg
+      ><span id="score" aria-live="polite">0 / 5</span>
+    </div>
+    <div id="hearts" role="img" aria-live="polite"></div>
+  </header>
+  <aside>
+    <button id="sound" title="Toggle sound" aria-label="Toggle sound">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 9h4l6-5v16l-6-5H3Z" />
+        <path id="waves" d="M17 8q4 4 0 8m3-11q7 7 0 14" />
+      </svg>
+    </button>
+    <button id="restart" title="Restart (R)" aria-label="Restart">
+      <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" /></svg>
+    </button>
+    <button id="full" title="Fullscreen" aria-label="Fullscreen">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+      </svg>
+    </button>
+  </aside>
+  <footer id="help" class="pill"></footer>
+  <div id="touch">
+    <div>
+      <button data-key="ArrowLeft">◀</button>
+      <button data-key="ArrowRight">▶</button>
+    </div>
+    <div>
+      <button data-key="KeyX">Sword</button>
+      <button data-key="Space">Jump</button>
+    </div>
+  </div>
+  <div id="win" hidden>
+    <article class="pill">
+      <h2 id="result">Chest opened!</h2>
+      <p id="message">You found the golden crown!</p>
+      <button id="again">Play again</button>
+    </article>
+  </div>
+  <script type="module" src="game.js"></script>
+</html>

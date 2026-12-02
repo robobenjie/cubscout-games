@@ -1,0 +1,11 @@
+{
+  "name": "cubscout-games",
+  "private": true,
+  "workspaces": ["games/redwood-run", "packages/arcade-kit"],
+  "scripts": {
+    "dev": "npm run dev --workspace redwood-run",
+    "build": "npm run build --workspace redwood-run",
+    "typecheck": "npm run typecheck --workspace redwood-run"
+  },
+  "engines": { "node": ">=20.9" }
+}
